@@ -270,6 +270,14 @@
   "certificatesShown": 3,
   "talks": [
     {
+      "role": "Poster: Are Vulnerable Road Users Becoming Less Safe? A Temporal Instability Approach to Injury Severity Before and After COVID-19 in Pennsylvania",
+      "org": "Transportation Engineering and Safety Conference (TESC), Penn State · with Dr. Agnimitra Sengupta",
+      "when": "Dec 2026",
+      "file": "assets/talks/tesc-2026-vru-poster.pdf",
+      "fileLabel": "View poster (PDF) →",
+      "news": "tesc-2026"
+    },
+    {
       "role": "Poster: Innovative Truck Parking Availability System (iTPAS)",
       "org": "Presented by our research team · Transportation Research Board (TRB) 105th Annual Meeting, Washington, D.C.",
       "when": "Jan 2026",
@@ -340,6 +348,26 @@
   "newsShown": 3,
   "linkedinActivity": "https://www.linkedin.com/in/moe-mirzaei/recent-activity/all/",
   "news": [
+    {
+      "id": "tesc-2026",
+      "title": "Poster at TESC 2026 on vulnerable road user safety",
+      "when": "Dec 2026",
+      "date": "2026-12-10",
+      "text": "Presented my work on Vulnerable Road User (VRU) safety at TESC at Penn State, showing the rise in fatal and serious injury crashes after COVID. I also enjoyed sessions on traffic incident management, autonomous and connected vehicles, PennSTART, AI, EV infrastructure, and transportation digitalization. Thanks to the Larson Transportation Institute for organizing, and to my advisor, Dr. Agnimitra Sengupta, for his guidance and support.",
+      "tags": [
+        "TESC 2026",
+        "Transportation Safety",
+        "Penn State"
+      ],
+      "images": [
+        "assets/news/tesc-2026-1.jpg",
+        "assets/news/tesc-2026-2.jpg",
+        "assets/news/tesc-2026-3.jpg",
+        "assets/news/tesc-2026-4.jpg"
+      ],
+      "link": "assets/talks/tesc-2026-vru-poster.pdf",
+      "linkLabel": "View poster (PDF) →"
+    },
     {
       "id": "pa-report-card-2026",
       "title": "Lunch with ASCE President after the 2026 Pennsylvania Infrastructure Report Card",
