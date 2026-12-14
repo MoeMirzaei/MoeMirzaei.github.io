@@ -252,3 +252,16 @@ section.orgs h2 { color: #fff; }
 .stat-total { width: 118px; height: 118px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,.12); flex: none; }
 .stat-total b { font-family: var(--serif); font-size: 2.3rem; line-height: 1; }
 .stat-total span { font-size: .78rem; margin-top: 4px; opacity: .92; }
+
+/* Laptop/desktop: show full news text; card grows to fit, photos stretch to match */
+@media (min-width: 681px) {
+  .post { height: auto; min-height: 180px; }
+  .post .gallery { height: auto; min-height: 180px; }
+  .post-body { overflow: visible; }
+  .post h3, .post p { display: block; -webkit-line-clamp: unset; overflow: visible; }
+  .post .tags { display: flex; }
+}
+@media (min-width: 681px) {
+  .post .gallery { grid-auto-rows: minmax(0, 1fr); }
+  .post .gallery img { position: absolute; inset: 0; }
+}
