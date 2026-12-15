@@ -139,7 +139,7 @@ function renderProfile(p) {
   }
   $("edu").innerHTML = (p.education || []).map((e) => `
     <li>
-      <div><h3>${esc(e.degree)}</h3><div class="school">${esc(e.school)}</div>${e.note ? `<div class="note">${linkPeople(esc(e.note), p.people)}</div>` : ""}</div>
+      <div><h3>${esc(e.degree)}</h3><div class="school">${esc(e.school)}</div>${e.note ? `<div class="note">${linkPeople(esc(e.note), p.people)}</div>` : ""}${e.file ? `<a class="edu-file" href="${esc(e.file)}" target="_blank" rel="noopener">${esc(e.fileLabel || "View document →")}</a>` : ""}</div>
       <div class="when">${esc(e.when)}</div>
     </li>`).join("");
   if (p.email) { $("contact-email").href = `mailto:${p.email}`; $("contact-email").textContent = p.email; }

@@ -265,3 +265,10 @@ section.orgs h2 { color: #fff; }
   .post .gallery { grid-auto-rows: minmax(0, 1fr); }
   .post .gallery img { position: absolute; inset: 0; }
 }
+
+/* Sticky top menu bar: solid navy */
+.nav { background: #13294b; border-bottom: 1px solid #0c1c35; backdrop-filter: none; }
+.nav .brand { color: #fff; }
+.nav nav a { color: #c9d4e6; }
+.nav nav a:hover { color: #fff; }
+.edu-file { display: inline-block; margin-top: 4px; font-size: .88rem; }
