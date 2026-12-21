@@ -825,5 +825,13 @@
       "name": "Transportation Research Interdisciplinary Perspectives",
       "kind": "journal"
     }
-  }
+  },
+  "reviewDocs": [
+    {
+      "label": "TRB 2027 Annual Meeting reviewer thank-you (PDF, name on p. 23)",
+      "file": "assets/docs/trb-2027-reviewer-thank-you.pdf",
+      "url": "https://www.nationalacademies.org/cdn/materials/a36e42df-1657-4608-80ed-648d653ca3ae",
+      "urlLabel": "TRB source"
+    }
+  ]
 }

@@ -191,7 +191,7 @@ function applyOverrides(works, overrides) {
   return (works || []).sort((a, b) => String(b.year || "0").localeCompare(String(a.year || "0")));
 }
 
-function renderReviews(pr, names) {
+function renderReviews(pr, names, docs = []) {
   if (!pr || !pr.total) return;   // hidden until ORCID lists at least one review
   names = names || {};
   const kinds = { journal: { n: 0, v: [] }, conference: { n: 0, v: [] } };
@@ -209,6 +209,7 @@ function renderReviews(pr, names) {
     (kinds.journal.n ? stat(kinds.journal.n, "journal reviews", kinds.journal.v.join(" · ")) : "") +
     (kinds.conference.n ? stat(kinds.conference.n, "conference reviews", kinds.conference.v.join(" · ")) : "");
   $("review-meta").innerHTML = `Verified via <a href="https://orcid.org/${ORCID_ID}" target="_blank" rel="noopener">ORCID</a> and Web of Science`;
+  if (docs.length) $("review-meta").innerHTML += docs.map((d) => `<br>📄 <a href="${esc(d.file)}" target="_blank" rel="noopener">${esc(d.label)}</a>${d.url ? ` · <a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.urlLabel || "Source")}</a>` : ""}`).join("");
   $("reviews").hidden = false;
 }
 
@@ -260,5 +261,5 @@ function renderPubs(works, updated) {
   let works = orcid?.works;
   if (!works || !works.length) works = await liveOrcidWorks();
   renderPubs(applyOverrides(works, profile?.pubOverrides), orcid?.updated);
-  renderReviews(orcid?.peerReviews, profile?.reviewVenues);
+  renderReviews(orcid?.peerReviews, profile?.reviewVenues, profile?.reviewDocs || []);
 })();
