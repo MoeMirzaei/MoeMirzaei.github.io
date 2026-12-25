@@ -168,6 +168,13 @@
   ],
   "certificates": [
     {
+      "role": "Transportation Engineering and Safety Conference (TESC) 2026 · 16 hours (1.6 CEUs)",
+      "org": "Penn State Outreach & Online Education · University Park, PA",
+      "when": "Dec 2026",
+      "file": "assets/certificates/tesc-2026-certificate.pdf",
+      "news": "tesc-2026"
+    },
+    {
       "role": "IMSA Traffic Signal Technician I",
       "org": "International Municipal Signal Association · ID AA_150495",
       "when": "Mar 2026 – Mar 2029",
