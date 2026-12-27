@@ -1,10 +1,10 @@
 {
   "orcid": "0000-0002-8083-2653",
   "peerReviews": {
-    "total": 23,
+    "total": 24,
     "venues": 3,
     "byYear": {
-      "2026": 15,
+      "2026": 16,
       "2025": 4,
       "2024": 4
     },
@@ -19,7 +19,7 @@
         "id": "issn:0386-1112",
         "groupId": "issn:0386-1112",
         "org": "Elsevier, Inc.",
-        "count": 4
+        "count": 5
       },
       {
         "name": "",
@@ -104,5 +104,5 @@
       "url": null
     }
   ],
-  "updated": "2026-11-25"
+  "updated": "2026-12-27"
 }
