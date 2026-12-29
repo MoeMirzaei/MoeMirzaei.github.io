@@ -265,3 +265,81 @@ function renderPubs(works, updated) {
   renderPubs(applyOverrides(works, profile?.pubOverrides), orcid?.updated);
   renderReviews(orcid?.peerReviews, profile?.reviewVenues, profile?.reviewDocs || []);
 })();
+
+
+// ===== Progress bar, active dock icon, theme switch, animated hero =====
+(function () {
+  const bar = document.getElementById("progress");
+  const links = [...document.querySelectorAll("#dock a")];
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    let cur = "top";
+    for (const a of links) {
+      const el = a.dataset.sec === "top" ? null : document.getElementById(a.dataset.sec);
+      if (el && !el.hidden && el.getBoundingClientRect().top < innerHeight * 0.4) cur = a.dataset.sec;
+    }
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = "contact";
+    links.forEach((a) => a.classList.toggle("active", a.dataset.sec === cur));
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  setTimeout(onScroll, 300);
+
+  // Light / dark switch (remembers the choice on this browser)
+  const root = document.documentElement;
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+  });
+
+  // Rotating research words
+  const words = ["Traffic Safety", "Traffic Operations", "Intelligent Transportation Systems", "Computer Vision & AI", "Human Factors", "Connected Vehicles"];
+  const rot = document.getElementById("rotator");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (rot && !still) {
+    let w = 0, i = words[0].length, del = true;
+    const tick = () => {
+      const word = words[w];
+      i += del ? -1 : 1;
+      rot.textContent = word.slice(0, i);
+      let wait = del ? 35 : 70;
+      if (!del && i === word.length) { del = true; wait = 1800; }
+      else if (del && i === 0) { del = false; w = (w + 1) % words.length; wait = 300; }
+      setTimeout(tick, wait);
+    };
+    setTimeout(tick, 2200);
+  }
+
+  // Hero background: moving "traffic" dots that link up like a network
+  const cv = document.getElementById("hero-bg");
+  if (!cv || still) return;
+  const ctx = cv.getContext("2d");
+  let W, H, dots = [], dpr = Math.min(devicePixelRatio || 1, 2);
+  const size = () => {
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(70, W * H / 14000));
+    dots = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5, r: 1.5 + Math.random() * 2, c: Math.random() < .5 ? "242,177,52" : "106,168,255" }));
+  };
+  size(); new ResizeObserver(size).observe(cv);
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cv);
+  const draw = () => {
+    requestAnimationFrame(draw);
+    if (!visible || document.hidden) return;
+    ctx.clearRect(0, 0, W, H);
+    for (const d of dots) {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > W) d.vx *= -1;
+      if (d.y < 0 || d.y > H) d.vy *= -1;
+    }
+    for (let a = 0; a < dots.length; a++) for (let b = a + 1; b < dots.length; b++) {
+      const dx = dots[a].x - dots[b].x, dy = dots[a].y - dots[b].y, d2 = dx * dx + dy * dy;
+      if (d2 < 13000) { ctx.strokeStyle = `rgba(106,140,200,${.22 * (1 - d2 / 13000)})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(dots[a].x, dots[a].y); ctx.lineTo(dots[b].x, dots[b].y); ctx.stroke(); }
+    }
+    for (const d of dots) { ctx.fillStyle = `rgba(${d.c},.55)`; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.283); ctx.fill(); }
+  };
+  draw();
+})();
