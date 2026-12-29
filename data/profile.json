@@ -855,5 +855,18 @@
       "url": "https://www.nationalacademies.org/cdn/materials/a36e42df-1657-4608-80ed-648d653ca3ae",
       "urlLabel": "TRB source"
     }
+  ],
+  "awards": [
+    {
+      "role": "University Graduate Fellowship",
+      "org": "The Pennsylvania State University",
+      "when": "2026 – 2027"
+    },
+    {
+      "role": "ITSPA Annual Scholarship",
+      "org": "Intelligent Transportation Society of Pennsylvania (ITSPA)",
+      "when": "Dec 2026",
+      "news": "itspa-scholarship-2026"
+    }
   ]
 }
