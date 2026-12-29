@@ -25,7 +25,7 @@ const CV_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 
 const MAIL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
 
-// Row 1: CV, LinkedIn, Email, GitHub. Row 2: academic profiles.
+// One row: CV, LinkedIn, Email, GitHub, then academic profiles (wraps as needed).
 function renderLinks(links, el, cv, email) {
   const btn = (k) => links[k] ? `<a class="btn" href="${esc(links[k])}" target="_blank" rel="noopener">${ICONS[k] || ""}${LABELS[k] || k}</a>` : "";
   const row1 = (cv ? `<a class="btn btn-cv" href="${esc(cv)}" target="_blank" rel="noopener">${CV_ICON}Download CV</a>` : "") +
@@ -33,7 +33,7 @@ function renderLinks(links, el, cv, email) {
     (email ? `<a class="btn" href="mailto:${esc(email)}">${MAIL_ICON}Email</a>` : "") +
     btn("github");
   const row2 = ["orcid", "scholar", "wos", "researchgate"].map(btn).join("");
-  el.innerHTML = `<div class="link-row">${row1}</div><div class="link-row">${row2}</div>`;
+  el.innerHTML = `<div class="link-row">${row1}${row2}</div>`;
 }
 
 // Turn advisor names into links to their pages (names come from profile.json "people").
