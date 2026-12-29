@@ -358,6 +358,21 @@
   "linkedinActivity": "https://www.linkedin.com/in/moe-mirzaei/recent-activity/all/",
   "news": [
     {
+      "id": "itspa-scholarship-2026",
+      "title": "Received the ITSPA Annual Scholarship",
+      "when": "Dec 2026",
+      "date": "2026-12-28",
+      "text": "I'm ending 2026 with good news: I received the Intelligent Transportation Society of Pennsylvania (ITSPA) Annual Scholarship! There is still so much we can do to make travel safer and more efficient. I'm excited to keep learning, building, and doing my part. Thank you to ITSPA for investing in students, and to everyone who has supported me along the way. Happy New Year, and safe travels!",
+      "tags": [
+        "ITSPA",
+        "Intelligent Transportation Systems",
+        "Traffic Safety"
+      ],
+      "images": [
+        "assets/news/itspa-scholarship-2026.jpg"
+      ]
+    },
+    {
       "id": "tesc-2026",
       "title": "Poster at TESC 2026 on vulnerable road user safety",
       "when": "Dec 2026",
