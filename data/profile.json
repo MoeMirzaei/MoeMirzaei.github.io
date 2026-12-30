@@ -168,6 +168,13 @@
   ],
   "certificates": [
     {
+      "role": "Responsible Conduct of Research (RCR) – Basic",
+      "org": "CITI Program · Pennsylvania State University",
+      "when": "Dec 2026",
+      "file": "assets/certificates/citi-rcr-basic-2026.pdf",
+      "verify": "https://www.citiprogram.org/verify/?weec4eeee-ed94-42f5-8ad0-1d87edd2bb2e-81594328"
+    },
+    {
       "role": "Transportation Engineering and Safety Conference (TESC) 2026 · 16 hours (1.6 CEUs)",
       "org": "Penn State Outreach & Online Education · University Park, PA",
       "when": "Dec 2026",
